@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marion | 产品经理个人主页</title>
+  <meta
+    name="description"
+    content="Marion 的个人社交主页，展示产品经理背景、AI 项目经历与联系方式。"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#0f172a",
+            mist: "#f5f7fb",
+            glass: "rgba(255,255,255,0.68)"
+          },
+          boxShadow: {
+            soft: "0 20px 60px rgba(15, 23, 42, 0.12)",
+            card: "0 12px 36px rgba(15, 23, 42, 0.08)"
+          },
+          fontFamily: {
+            sans: ["Inter", "PingFang SC", "Microsoft YaHei", "sans-serif"]
+          },
+          backgroundImage: {
+            grid: "radial-gradient(circle at top, rgba(255,255,255,0.9), rgba(241,245,249,0.65) 42%, rgba(226,232,240,0.35) 72%, rgba(255,255,255,0) 100%)"
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(191, 219, 254, 0.32), transparent 25%),
+        radial-gradient(circle at 80% 0%, rgba(233, 213, 255, 0.26), transparent 24%),
+        linear-gradient(180deg, #fbfdff 0%, #f5f7fb 40%, #eef2f7 100%);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .hero-image::after,
+    .project-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.02), rgba(15, 23, 42, 0.2));
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-slate-900 selection:text-white">
+  <div class="relative overflow-hidden">
+    <div class="absolute inset-x-0 top-0 -z-10 h-[34rem] bg-grid"></div>
+
+    <header class="sticky top-0 z-50 mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+      <div class="glass flex items-center justify-between rounded-full px-4 py-3 shadow-card sm:px-6">
+        <a href="#home" class="flex items-center gap-3 text-sm font-semibold tracking-wide text-slate-900">
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-white">M</span>
+          <span>Marion</span>
+        </a>
+
+        <nav class="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
+          <a class="transition hover:text-slate-900" href="#about">关于我</a>
+          <a class="transition hover:text-slate-900" href="#projects">作品</a>
+          <a class="transition hover:text-slate-900" href="#contact">联系</a>
+        </nav>
+
+        <button
+          id="menuButton"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/70 bg-white/80 text-slate-700 shadow-sm transition hover:text-slate-900 md:hidden"
+          aria-label="打开导航菜单"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div
+        id="mobileMenu"
+        class="glass mt-3 hidden rounded-3xl px-5 py-4 shadow-card md:hidden"
+      >
+        <div class="flex flex-col gap-4 text-sm font-medium text-slate-600">
+          <a class="transition hover:text-slate-900" href="#about">关于我</a>
+          <a class="transition hover:text-slate-900" href="#projects">作品</a>
+          <a class="transition hover:text-slate-900" href="#contact">联系</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="home" class="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pb-24">
+      <section class="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pt-10">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm">
+            <i class="fa-solid fa-sparkles text-slate-900"></i>
+            <span>产品经理 · AI 应用探索者</span>
+          </div>
+
+          <h1 class="mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-slate-950 sm:text-5xl lg:text-6xl">
+            用产品视角连接
+            <span class="bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500 bg-clip-text text-transparent">复杂系统</span>
+            与用户价值
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+            我是 Marion，曾任税友集团产品经理，擅长中后台产品设计，对 AI 应用持续保持高强度关注。
+            关注从需求洞察、结构设计到体验落地的完整产品过程，也在持续探索 Agent 与可视化方向的新机会。
+          </p>
+
+          <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+            <a
+              href="#projects"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-slate-800"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              查看作品
+            </a>
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white/80 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:border-slate-300 hover:text-slate-900"
+            >
+              <i class="fa-brands fa-weixin"></i>
+              联系我
+            </a>
+          </div>
+
+          <div class="mt-10 grid gap-4 sm:grid-cols-3">
+            <div class="glass rounded-3xl p-5 shadow-card">
+              <p class="text-sm text-slate-500">当前角色</p>
+              <p class="mt-2 text-lg font-semibold text-slate-900">产品经理</p>
+            </div>
+            <div class="glass rounded-3xl p-5 shadow-card">
+              <p class="text-sm text-slate-500">擅长方向</p>
+              <p class="mt-2 text-lg font-semibold text-slate-900">中后台设计</p>
+            </div>
+            <div class="glass rounded-3xl p-5 shadow-card">
+              <p class="text-sm text-slate-500">关注领域</p>
+              <p class="mt-2 text-lg font-semibold text-slate-900">AI 应用 / Agent</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal lg:justify-self-end">
+          <div class="glass rounded-[2rem] p-3 shadow-soft">
+            <div class="hero-image relative overflow-hidden rounded-[1.6rem]">
+              <img
+                src="https://picsum.photos/1920/1080?random=11"
+                alt="主页视觉展示"
+                class="h-[420px] w-full object-cover sm:h-[520px]"
+              />
+              <div class="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
+                <div class="glass rounded-[1.5rem] p-4 shadow-card">
+                  <div class="flex items-center justify-between gap-4">
+                    <div>
+                      <p class="text-xs uppercase tracking-[0.24em] text-slate-500">Featured Focus</p>
+                      <p class="mt-2 text-lg font-semibold text-slate-900">产品设计 × AI 创新</p>
+                    </div>
+                    <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
+                      <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal mt-16 grid gap-6 lg:mt-24 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="glass rounded-[2rem] p-8 shadow-card">
+          <p class="text-sm font-semibold uppercase tracking-[0.28em] text-slate-500">About Me</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-950">以理性结构，做有温度的产品</h2>
+          <p class="mt-5 text-base leading-8 text-slate-600">
+            从企业级产品到 AI 应用，我习惯先拆解问题、搭建结构，再细化到流程、信息和交互层。面对复杂业务场景，
+            我更关注产品如何帮助用户减少理解成本，让决策更快、协作更顺畅。
+          </p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="glass rounded-[2rem] p-7 shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">职业经历</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              曾任税友集团产品经理，具备复杂业务场景中的需求分析、方案设计与落地协同经验。
+            </p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-7 shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-900 ring-1 ring-slate-200">
+              <i class="fa-solid fa-diagram-project"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">能力侧重</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              擅长中后台产品设计，关注信息架构、任务流与复杂系统中的可用性平衡。
+            </p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-7 shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-white">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">兴趣方向</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              对 AI 应用充满兴趣，尤其关注 Agent、可视化表达与降低使用门槛的产品形态。
+            </p>
+          </article>
+
+          <article class="glass rounded-[2rem] p-7 shadow-card">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-900 ring-1 ring-slate-200">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-slate-900">设计风格</h3>
+            <p class="mt-3 leading-7 text-slate-600">
+              追求简洁、留白与内容秩序，以苹果风格为灵感，呈现克制但有质感的视觉体验。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="mt-16 lg:mt-24">
+        <div class="reveal flex items-end justify-between gap-6">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.28em] text-slate-500">Projects</p>
+            <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-950">代表作品</h2>
+            <p class="mt-4 max-w-2xl text-base leading-8 text-slate-600">
+              聚焦于 AI 与可视化方向的产品实践，强调把复杂能力封装成更易理解、易表达、易使用的体验。
+            </p>
+          </div>
+        </div>
+
+        <article class="reveal mt-8 overflow-hidden rounded-[2rem] border border-white/70 bg-white/70 shadow-soft backdrop-blur-xl">
+          <div class="grid lg:grid-cols-[1.1fr_0.9fr]">
+            <div class="project-image relative min-h-[320px] overflow-hidden">
+              <img
+                src="https://picsum.photos/1920/1080?random=25"
+                alt="YoNote 项目展示图"
+                class="h-full w-full object-cover"
+              />
+            </div>
+
+            <div class="flex flex-col justify-between p-8 sm:p-10">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-white">
+                  <i class="fa-solid fa-circle-nodes text-[10px]"></i>
+                  AI Product
+                </div>
+                <h3 class="mt-5 text-3xl font-bold tracking-tight text-slate-950">YoNote 万物可视化 Agent</h3>
+                <p class="mt-5 text-base leading-8 text-slate-600">
+                  一个面向“化繁为简，见形知意”的可视化表达产品，尝试通过 AI 与结构化呈现帮助用户更高效地理解内容、提炼信息与生成表达。
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600">AI Agent</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600">可视化表达</span>
+                  <span class="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600">产品设计</span>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-col gap-4 sm:flex-row">
+                <a
+                  href="https://yonote.net/"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center justify-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-slate-800"
+                >
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                  访问项目
+                </a>
+                <a
+                  href="#contact"
+                  class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:-translate-y-0.5 hover:text-slate-900"
+                >
+                  <i class="fa-solid fa-user-plus"></i>
+                  交流合作
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="contact" class="reveal mt-16 lg:mt-24">
+        <div class="glass overflow-hidden rounded-[2rem] p-8 shadow-soft sm:p-10">
+          <div class="grid gap-8 lg:grid-cols-[1fr_0.88fr] lg:items-center">
+            <div>
+              <p class="text-sm font-semibold uppercase tracking-[0.28em] text-slate-500">Connect</p>
+              <h2 class="mt-4 text-3xl font-bold tracking-tight text-slate-950">欢迎交流产品、AI 与新机会</h2>
+              <p class="mt-4 max-w-2xl text-base leading-8 text-slate-600">
+                如果你也在关注中后台产品、AI 应用、Agent 或可视化方向，欢迎通过微信联系我。无论是项目沟通、产品交流还是合作探讨，都很期待认识你。
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-4">
+                <div class="flex items-center gap-4 rounded-2xl border border-white/70 bg-white/80 px-5 py-4 shadow-sm">
+                  <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#07C160] text-white">
+                    <i class="fa-brands fa-weixin text-lg"></i>
+                  </div>
+                  <div>
+                    <p class="text-sm text-slate-500">微信</p>
+                    <p class="text-lg font-semibold text-slate-900">marionmlh</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <div class="absolute -right-6 -top-6 h-24 w-24 rounded-full bg-sky-200/60 blur-3xl"></div>
+              <div class="absolute -bottom-8 left-0 h-24 w-24 rounded-full bg-fuchsia-200/60 blur-3xl"></div>
+              <div class="relative rounded-[2rem] border border-white/80 bg-white/90 p-6 shadow-card">
+                <img
+                  src="https://picsum.photos/1920/1080?random=39"
+                  alt="联系板块视觉图"
+                  class="h-52 w-full rounded-[1.5rem] object-cover"
+                />
+
+                <div class="mt-6 rounded-[1.5rem] bg-slate-950 p-6 text-white">
+                  <p class="text-sm uppercase tracking-[0.22em] text-white/70">Let's Build</p>
+                  <p class="mt-3 text-2xl font-semibold">更清晰的产品体验</p>
+                  <p class="mt-3 text-sm leading-7 text-white/70">
+                    把复杂问题转化为清晰结构，把创新能力转化为可被真正使用的产品。
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileLinks = mobileMenu.querySelectorAll("a");
+
+    menuButton.addEventListener("click", function () {
+      const isOpen = !mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden");
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.innerHTML = !isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    mobileLinks.forEach(function (link) {
+      link.addEventListener("click", function () {
+        mobileMenu.classList.add("hidden");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    document.querySelectorAll(".reveal").forEach(function (element) {
+      observer.observe(element);
+    });
+  </script>
+</body>
+</html>
